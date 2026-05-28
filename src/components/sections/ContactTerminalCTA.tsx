@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { TypingText } from "@/components/motion/TypingText";
 import { CommandButton } from "@/components/ui/CommandButton";
 import { CyberWindow } from "@/components/ui/CyberWindow";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { TerminalBox } from "@/components/ui/TerminalBox";
 import { assets } from "@/lib/assets";
 
 export function ContactTerminalCTA() {
@@ -20,7 +20,13 @@ export function ContactTerminalCTA() {
         </div>
         <CyberWindow title="contact_terminal" eyebrow="request channel" status={sent ? "active" : "standby"}>
           <div className="p-5">
-            <TerminalBox lines={['send --project "serious_build" --to gurtej', "request_status: ready"]} />
+            <div className="border border-dust/15 bg-base/70 p-4">
+              <TypingText
+                lines={['send --project "serious_build" --to gurtej', "request_status: ready"]}
+                speed={28}
+                className="min-h-16 whitespace-pre-wrap font-mono text-sm leading-7 text-dust"
+              />
+            </div>
             <div className="mt-5 flex items-center justify-between gap-4">
               <CommandButton onClick={() => setSent(true)}>Execute Request</CommandButton>
               {sent ? <p className="font-mono text-xs uppercase tracking-[0.14em] text-green">request_received: true</p> : null}

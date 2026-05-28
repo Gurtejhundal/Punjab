@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 
 export function ProjectCard({ project, compact = false }: { project: Project; compact?: boolean }) {
   return (
-    <article className={cn("group border border-dust/14 bg-panel/72 transition duration-300 hover:-translate-y-1 hover:border-green/35", compact ? "min-w-[82vw] md:min-w-[32rem]" : "")}>
+    <article className={cn("group border border-dust/14 bg-panel/72 transition duration-300 hover:-translate-y-1 hover:border-green/35", compact ? "min-w-[82vw] md:min-w-[34rem]" : "")}>
       <div
-        className="image-fallback relative aspect-[16/9] overflow-hidden border-b border-dust/12"
+        className="relative aspect-[16/9] overflow-hidden border-b border-dust/12 bg-cover bg-center"
         style={{ backgroundImage: `url(${project.image})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-base via-base/10 to-transparent opacity-80" aria-hidden />
         <StatusBadge status={project.status} className="absolute left-4 top-4" />
       </div>
       <div className="p-5">

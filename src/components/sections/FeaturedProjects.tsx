@@ -45,7 +45,7 @@ export function FeaturedProjects() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="overflow-hidden border-b border-dust/12 bg-panel/35 px-4 py-24 sm:px-6 lg:px-8">
+    <section data-project-section ref={sectionRef} className="overflow-hidden border-b border-dust/12 bg-panel/35 px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionLabel>[02] PROJECT ARCHIVE</SectionLabel>
         <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -57,12 +57,9 @@ export function FeaturedProjects() {
         </div>
       </div>
       <motion.div
+        data-project-rail
         ref={trackRef}
         className="mx-auto mt-12 flex max-w-7xl gap-5 overflow-x-auto pb-4 [scrollbar-color:#B7FF3C_#11110F]"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8 }}
       >
         {featured.map((project) => (
           <ProjectCard key={project.slug} project={project} compact />
